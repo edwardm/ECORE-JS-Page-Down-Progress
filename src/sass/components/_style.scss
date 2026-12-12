@@ -5,8 +5,30 @@
 @use "variables" as *;
 
 body {
+  min-height: 100vh;
   color: $color-text;
-  background: $color-background;
+  background-color: $color-background;
+  background-image: radial-gradient(circle, var(--bg-dot) 0.6px, transparent 0.6px);
+  background-size: 7px 7px;
+  font-family: $font-body;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+p a {
+  color: $color-accent;
+}
+
+code {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--border-tag);
+  border-radius: 4px;
+  color: var(--text-tag);
+  background: var(--surface-tag);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85em;
 }
 
 .site-header {
@@ -18,63 +40,100 @@ body {
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.5rem;
-  border-bottom: 1px solid $color-border;
-  background: rgba($color-background, 0.96);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-breadcrumbs);
+  box-shadow: var(--shadow-breadcrumbs);
+  font-family: $font-ui;
 
-  a {
+  > a {
     color: $color-accent;
-    text-decoration: none;
+    font-family: $font-brand;
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    line-height: 20px;
+    text-transform: uppercase;
   }
 
   p {
     margin: 0;
+    color: var(--text-muted);
     font-size: 0.875rem;
+  }
+
+  p a {
+    color: $color-accent;
+    letter-spacing: 0.4px;
   }
 }
 
 .hero {
-  padding: clamp(4rem, 12vw, 9rem) 1.5rem;
-  border-bottom: 1px solid $color-border;
-  background: linear-gradient(135deg, #090b0e, $color-surface);
+  padding: clamp(3rem, 8vw, 6rem) 1.5rem 0;
 
   > div {
     max-width: 68rem;
     margin: 0 auto;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    background: var(--surface-panel);
+    box-shadow: var(--shadow-panel);
   }
 
   p {
     max-width: 48rem;
+    color: var(--text-intro);
+    font-size: 1.2rem;
+    line-height: 1.5;
   }
-}
 
-h1,
-h2 {
-  color: $color-heading;
-  line-height: 1.2;
+  p:last-child {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+  }
 }
 
 h1 {
   max-width: 42rem;
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--color-heading-deep);
+  font-family: $font-ui;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-weight: 100;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1 {
+    background-image: linear-gradient(90deg, var(--color-heading-deep), var(--color-heading-grad-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 h2 {
+  color: var(--text-section-heading);
   font-size: 1.5rem;
+  line-height: 1.2;
 }
 
 .sections {
   max-width: 68rem;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 8rem;
+  margin: 2rem auto 0;
+  padding: 0 1.5rem 8rem;
 }
 
 .ecore-section {
   min-height: 55vh;
-  padding: 3rem 0;
+  padding: 2.5rem;
   scroll-margin-top: 5rem;
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  background: var(--surface-work-card);
+  box-shadow: var(--shadow-inset-card);
 
   + .ecore-section {
-    border-top: 1px solid $color-border;
+    margin-top: 1.5rem;
   }
 }
 
@@ -87,8 +146,9 @@ h2 {
   width: 0.75rem;
   border: 1px solid $color-border;
   border-radius: 1rem;
-  background: $color-surface;
-  opacity: 0.65;
+  background: var(--surface-control);
+  box-shadow: var(--shadow-control);
+  opacity: 0.8;
   transition: opacity 180ms ease;
 
   &:hover,
@@ -102,7 +162,7 @@ h2 {
     right: 0;
     left: 0;
     border-radius: inherit;
-    background: linear-gradient($color-accent, $color-accent-dark);
+    background: var(--nav-accent-gradient);
     transition: height 100ms linear;
   }
 
@@ -118,9 +178,9 @@ h2 {
     width: 0.75rem;
     height: 0.75rem;
     transform: translate(-50%, -50%);
-    border: 1px solid $color-text;
+    border: 1px solid $color-accent;
     border-radius: 50%;
-    background: $color-background;
+    background: var(--surface-control);
 
     span {
       position: absolute;
@@ -130,16 +190,18 @@ h2 {
       max-width: 70vw;
       padding: 0.25rem 0.65rem;
       transform: translateY(-25%);
-      border: 1px solid $color-border;
+      border: 1px solid var(--border-tag);
       border-radius: 1rem;
-      color: $color-heading;
-      background: $color-surface;
+      color: var(--text-tag);
+      background: var(--surface-tag);
+      box-shadow: var(--shadow-control);
+      font-family: $font-ui;
       font-size: 0.75rem;
     }
 
     &:hover,
     &:focus-visible {
-      border-color: $color-heading;
+      background: $color-accent;
 
       span {
         display: block;
@@ -170,6 +232,10 @@ h2 {
   .sections {
     padding-right: 2rem;
     padding-left: 1rem;
+  }
+
+  .ecore-section {
+    padding: 1.5rem;
   }
 }
 

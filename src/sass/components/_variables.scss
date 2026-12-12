@@ -1,11 +1,14 @@
 /**
- * @section Theme Variables
+ * @section Theme Variables (CSS custom properties defined in _colors.scss)
  */
 
-$color-background: #15191f;
-$color-surface: #1e242d;
-$color-border: #343d49;
-$color-text: #c3cbd5;
-$color-heading: #f4f7fb;
-$color-accent: #55a8ff;
-$color-accent-dark: #1476d4;
+$color-background: var(--bg-page);
+$color-surface: var(--surface-card);
+$color-border: var(--border-card);
+$color-text: var(--text-body);
+$color-heading: var(--color-heading-deep);
+$color-accent: var(--color-primary);
+$color-accent-dark: var(--color-primary-dark);
+$font-ui: "Archivo", "Segoe UI", Arial, sans-serif;
+$font-body: "Inter", "Segoe UI", Arial, sans-serif;
+$font-brand: "Michroma", sans-serif;
